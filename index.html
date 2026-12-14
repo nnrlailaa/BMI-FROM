@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!--html>head+body+footer-->
+<html>
+
+<head>
+    <title>JS: Grade Form</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 30px;
+        }
+        .container {
+            width: 450px;
+            margin: auto;
+            background-color: white;
+            padding: 30px;
+            border: 3px solid #4a90e2;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            text-align: center;
+            color: #2563eb;
+            margin-bottom: 25px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 2px solid #b8c6d9;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        input:focus {
+            border-color: #4a90e2;
+            outline: none;
+            background-color: #f5faff;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border: 2px solid #93c5fd;
+            border-radius: 12px;
+            background-color: #eff6ff;
+            text-align: center;
+        }
+        #bmiImage {
+            display: block;
+            margin: 15px auto;
+            border: 4px solid #60a5fa;
+            border-radius: 15px;
+            max-width: 200px;
+            max-height: 250px;
+            object-fit: cover;
+        }
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+    </style>
+    <script>
+
+        function calgrade() {
+            let fnme = document.getElementById("fname").value;
+            let lnme = document.getElementById("lname").value;
+            if (fnme == "") { //if fname is empty
+                alert("Please input your first name");
+                document.getElementById("fname").focus();//move cursor to id=fname
+                return;
+            }
+            //alert("Wasdee, "+fnme+" "+lnme);
+            document.getElementById("grt").innerHTML =
+                "Hello, " + fnme + " " + lnme;
+
+            let Weight = document.getElementById("Weight").value;
+            let Height = document.getElementById("Height").value;
+
+            if (Weight == "" || Number(Weight) < 0 || Number(Weight) > 250) {
+                alert("Invalid weight, try it again.");
+                document.getElementById("Weight").focus();
+                return;
+            }
+
+            if (Height == "" || Number(Height) < 0 || Number(Height) > 250) {
+                alert("Invalid height, try it again.");
+                document.getElementById("Height").focus();
+                return;
+            }
+
+            let bmi = Number(Weight) / ((Number(Height) / 100) ** 2);
+            document.getElementById("tot").innerHTML =
+                "BMI = " + bmi.toFixed(2);
+
+            let grd = 'NA';
+            let image = 'NA';
+            if (bmi < 18.5) {
+                grd = 'underweight';
+                image = "ผอม.jpg";
+            } else if (bmi >= 25) {
+                grd = 'overweight';
+                image = "อ้วน.jpg";
+            } else {
+                grd = 'normal';
+                image = "ปกติ.jpg";
+            }
+            document.getElementById("grd").innerHTML = "GRADE = " + grd;
+            document.getElementById("bmiImage").src = image;
+        }
+    </script>
+</head>
+
+<body>
+    <h1>BMI FORM</h1>
+    <form>
+        <p>
+            <label for="fname">First Name*:</label><br>
+            <input type="text" id="fname" name="fname" placeholder="ระบุชื่อ" required>
+        </p>
+        <p>
+            <label for="lname">Last Name*:</label><br>
+            <input type="text" id="lname" name="lname" placeholder="ระบุนามสกุล">
+        </p>
+        <p>
+            <label for="Weight">Weight (kg)*:</label><br>
+            <input type="number" id="Weight" name="Weight" placeholder="ระบุนํ้าหนัก" required>
+        </p>
+        <p>
+            <label for="Height">Height (cm)*:</label><br>
+            <input type="number" id="Height" name="Height" placeholder="ระบุส่วนสูง" required>
+        </p>
+        <p> <button type="button" onclick="calgrade()">Calculate</button></p>
+
+    </form>
+    <p id="grt">Greeting will be here.</p>
+    <p id="tot">BMI score will be here.</p>
+    <p id="grd">Grade(Underweight/Normal/Overweight) will be here.</p>
+    <img id="bmiImage" src="" width="200" alt="BMI Result">
+</body>
+<footer>Copyright &copy; 2026 by Norlaila</footer>
+
+</html>
